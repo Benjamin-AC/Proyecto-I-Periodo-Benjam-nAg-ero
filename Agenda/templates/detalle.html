@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Diamond - Detalle de {{ contacto.nombre }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/detalle.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Página de detalle de contacto -->
+    <a href="{{ url_for('dashboard') }}" class="btn-back">
+        <i class="fa-solid fa-arrow-left"></i> Volver
+    </a>
+
+    <div class="profile-container">
+        
+        <!-- Información principal del contacto -->
+        <div class="profile-card-left">
+            <div class="avatar-section">
+                <div class="star-indicator">
+                    {% if contacto.favorito %}
+                        <i class="fa-solid fa-star gold-star"></i>
+                    {% else %}
+                        <i class="fa-solid fa-star white-star"></i>
+                    {% endif %}
+                </div>
+                <div class="profile-avatar-circle">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+
+            <h1 class="profile-name">{{ contacto.nombre }} {{ contacto.apellido }}</h1>
+
+            <div class="info-list">
+                <div class="info-item">
+                    <i class="fa-solid fa-phone info-icon"></i>
+                    <div class="info-text">
+                        <h3>Teléfono</h3>
+                        <p>{{ contacto.telefono or 'No especificado' }}</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope info-icon"></i>
+                    <div class="info-text">
+                        <h3>Correo Electrónico</h3>
+                        <p>{{ contacto.correo or 'No especificado' }}</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot info-icon"></i>
+                    <div class="info-text">
+                        <h3>Ubicación</h3>
+                        <p>{{ contacto.ubicacion or 'No especificado' }}</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-briefcase info-icon"></i>
+                    <div class="info-text">
+                        <h3>Ocupación</h3>
+                        <p>{{ contacto.ocupacion or 'No especificada' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content-right">
+            <div class="description-box">
+                <h2>Descripción</h2>
+                <div class="description-text">
+                    <p>{{ contacto.descripcion or 'Sin descripción disponible.' }}</p>
+                </div>
+            </div>
+
+            <div class="action-buttons-wrapper">
+                <a href="/editar/{{ contacto.id }}" class="btn-edit">Editar Perfil</a>
+                <a href="{{ url_for('solicitar_eliminar', contacto_id=contacto.id) }}" class="btn-delete">Eliminar Contacto</a>
+            </div>
+        </div>
+
+    </div>
+
+    {% with mensajes = get_flashed_messages(category_filter=["pregunta_eliminar"]) %}
+        {% if mensajes %}
+            {% set id_a_eliminar = mensajes[0] | int %}
+            <div class="modal-blur-overlay">
+                <div class="diamond-modal-card">
+                    <h2>¿DESEA ELIMINAR ESTE CONTACTO?</h2>
+                    <p class="modal-subtitle">Esta acción no se puede deshacer de forma manual.</p>
+                    <div class="modal-box-actions">
+                        <a href="{{ url_for('detalle_contacto', contacto_id=contacto.id) }}" class="btn-modal-cancel">Cancelar</a>
+                        <a href="{{ url_for('eliminar_confirmado', contacto_id=id_a_eliminar) }}" class="btn-modal-confirm">Confirmar</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endwith %}
+
+</body>
+</html>

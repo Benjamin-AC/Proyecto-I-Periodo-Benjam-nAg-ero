@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Diamond - Buscar Contacto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/buscar.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Página de búsqueda rápida -->
+    <div class="dashboard-blur-bg"></div>
+
+    <a href="{{ url_for('dashboard') }}" class="btn-back">
+        <i class="fa-solid fa-arrow-left"></i> Volver
+    </a>
+
+    <!-- Ventana de búsqueda de contactos -->
+    <div class="search-modal">
+        <div class="search-input-wrapper">
+            <input type="text" id="search-box" placeholder="Buscar..." autocomplete="off" autofocus>
+        </div>
+
+        <div class="search-results" id="results-container">
+        </div>
+    </div>
+
+    <!-- Lógica JS para buscar y mostrar resultados -->
+    <script>
+        const searchBox = document.getElementById('search-box');
+        const resultsContainer = document.getElementById('results-container');
+
+        // Función para buscar en el servidor
+        async function realizarBusqueda() {
+            const query = searchBox.value;
+            try {
+                const response = await fetch(`/api/buscar?q=${encodeURIComponent(query)}`);
+                const contactos = await response.json();
+                
+                // Limpiar resultados anteriores
+                resultsContainer.innerHTML = '';
+
+                // Renderizar los nuevos resultados
+                if (contactos.length === 0) {
+                    resultsContainer.innerHTML = '<div class="no-results">No se encontraron contactos</div>';
+                    return;
+                }
+
+                contactos.forEach(contacto => {
+                    const row = document.createElement('div');
+                    row.className = 'result-row';
+                    // Hacer que toda la fila sea un enlace al detalle del contacto
+                    row.onclick = () => window.location.href = `/detalle/${contacto.id}`;
+
+                    row.innerHTML = `
+                        <div class="result-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <span class="result-name">${contacto.nombre}</span>
+                    `;
+                    resultsContainer.appendChild(row);
+                });
+            } catch (error) {
+                console.error("Error buscando contactos:", error);
+            }
+        }
+
+        // Escuchar cuando el usuario escribe
+        searchBox.addEventListener('input', realizarBusqueda);
+
+        // Cargar todos los contactos al abrir la página por primera vez
+        document.addEventListener('DOMContentLoaded', realizarBusqueda);
+    </script>
+</body>
+</html>

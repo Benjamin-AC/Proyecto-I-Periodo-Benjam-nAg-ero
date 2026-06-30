@@ -1,0 +1,117 @@
+/* Reset global y fuente base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+}
+
+.login-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Panel izquierdo: formulario de login */
+.login-form-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #bca136 0%, #000000 100%);
+}
+
+.form-wrapper {
+    width: 300px;
+    text-align: center;
+}
+
+/* Título principal del formulario */
+.login-form-side h1 {
+    color: #e5cc7d;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+/* Campos de entrada del formulario */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px; /* Bordes redondeados */
+    border: 1px solid #e5cc7d; /* Borde dorado */
+    background-color: #f5f5f5; /* Fondo blanco roto */
+    font-size: 1rem;
+    outline: none; /* Quitar el contorno azul por defecto */
+}
+
+.input-group input::placeholder {
+    color: #888; /* Color del texto de marcador de posición */
+}
+
+/* Botón enviar login */
+.button-group .login-btn {
+    width: 130px;
+    padding: 12px;
+    background-color: #1a1a1a;
+    color: #e5cc7d;
+    border: 1px solid #e5cc7d;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.button-group .login-btn:hover {
+    background-color: #333; /* Efecto hover */
+}
+
+/* Panel derecho: imagen del diamante */
+.diamond-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+}
+
+.diamond-side img {
+    max-width: 50%; /* Escalar la imagen del diamante */
+    height: auto;
+}
+
+/* Estilos para mensajes flash */
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}

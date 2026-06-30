@@ -1,0 +1,246 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    background-image: 
+        linear-gradient(30deg, #111 25%, transparent 25%), 
+        linear-gradient(150deg, #111 25%, transparent 25%), 
+        linear-gradient(270deg, #1a160d 0%, #000 100%);
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* --- BOTÓN VOLVER --- */
+.btn-back {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    color: #bca136;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s ease;
+}
+
+.btn-back:hover {
+    color: #e5cc7d;
+}
+
+/* Contenedor principal del formulario */
+.form-container {
+    width: 90%;
+    max-width: 680px;
+    background: linear-gradient(135deg, rgba(13, 13, 13, 0.9) 0%, rgba(21, 21, 21, 0.9) 100%);
+    border: 2px solid #bca136;
+    border-radius: 12px;
+    padding: 30px 40px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+}
+
+.form-container h2 {
+    font-family: 'Playfair Display', serif;
+    color: #e5cc7d;
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* --- ICONO DE FOTO / CÁMARA --- */
+.photo-placeholder {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.camera-circle {
+    width: 70px;
+    height: 70px;
+    border: 2px solid #bca136;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    color: #bca136;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.camera-circle:hover {
+    background-color: #bca136;
+    color: #000000;
+}
+
+/* --- FILAS Y ENTRADAS (INPUTS) --- */
+.form-row-double {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 18px;
+}
+
+.form-row-double .form-group {
+    flex: 1;
+}
+
+.form-row-single {
+    display: flex;
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Centrar el input de Ocupación para que sea más corto */
+.central-group {
+    width: 50%;
+    margin: 0 auto;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.form-group label {
+    font-family: 'Playfair Display', serif;
+    color: #e5cc7d;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    background-color: transparent;
+    border: 2px solid #bca136;
+    border-radius: 10px;
+    padding: 10px 15px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #ffffff;
+}
+
+/* Select de categoría (ocupación) que reemplaza el input anterior */
+.select-span-2 {
+    width: 100%;
+}
+
+.select-ocupacion-label {
+    color: #E5CC7D;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.select-ocupacion {
+    width: 100%;
+    background: #111111;
+    border: 2px solid #BCA136;
+    border-radius: 12px;
+    padding: 10px;
+    color: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* --- ACCIÓN DE GUARDAR --- */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.btn-save {
+    background-color: #bca136;
+    color: #000000;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-save:hover {
+    background-color: #e5cc7d;
+}
+
+/* Modal de éxito al guardar el contacto */
+.modal-blur-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.diamond-modal-card {
+    background: #111111;
+    border: 2px solid #BCA136;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.diamond-modal-card h2 {
+    color: #E5CC7D;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.modal-box-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-modal-back-gold {
+    background-color: #836b28;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-modal-back-gold:hover {
+    opacity: 0.9;
+}

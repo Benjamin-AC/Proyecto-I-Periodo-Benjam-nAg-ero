@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Perfil - {{ contacto.nombre }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editar.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Página para editar un contacto -->
+    <div class="edit-wrapper">
+        <div class="preview-sidebar">
+            <div class="preview-avatar-box">
+                <div class="preview-star">
+                    <i class="fa-solid fa-star gold-star"></i>
+                </div>
+                <div class="preview-circle">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+            <h1 class="preview-name">{{ contacto.nombre }}{% if contacto.apellido %} {{ contacto.apellido }}{% endif %}</h1>
+            
+            <div class="preview-info">
+                <div class="preview-item"><i class="fa-solid fa-phone"></i> <span>{{ contacto.telefono }}</span></div>
+                <div class="preview-item"><i class="fa-solid fa-envelope"></i> <span>{{ contacto.correo }}</span></div>
+                <div class="preview-item"><i class="fa-solid fa-location-dot"></i> <span>{{ contacto.ubicacion }}</span></div>
+                <div class="preview-item"><i class="fa-solid fa-briefcase"></i> <span>{{ contacto.ocupacion }}</span></div>
+            </div>
+        </div>
+
+        <div class="form-container-edit">
+            <!-- Formulario de edición -->
+            <form method="POST">
+                <div class="input-field">
+                    <label>Nombre</label>
+                    <div class="input-with-icon">
+                        <input type="text" name="nombre" value="{{ contacto.nombre }}" required autocomplete="off">
+                        <i class="fa-solid fa-user-pen"></i>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label>Apellido</label>
+                    <div class="input-with-icon">
+                        <input type="text" name="apellido" value="{{ contacto.apellido if contacto.apellido is defined else '' }}" autocomplete="off">
+                        <i class="fa-solid fa-user-pen"></i>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label>Teléfono</label>
+                    <div class="input-with-icon">
+                        <input type="text" name="telefono" value="{{ contacto.telefono }}" required autocomplete="off">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label>Correo Electrónico</label>
+                    <div class="input-with-icon">
+                        <input type="email" name="correo" value="{{ contacto.correo }}" autocomplete="off">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label>Ubicación</label>
+                    <div class="input-with-icon">
+                        <input type="text" name="ubicacion" value="{{ contacto.ubicacion }}" autocomplete="off">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label class="select-ocupacion-label">Categoría</label>
+                    <div class="input-with-icon">
+                        <select name="ocupacion" required class="select-ocupacion">
+                            <option value="Trabajo" {% if contacto.ocupacion == 'Trabajo' %}selected{% endif %}>Trabajo</option>
+                            <option value="Familia" {% if contacto.ocupacion == 'Familia' %}selected{% endif %}>Familia</option>
+                            <option value="Amigos" {% if contacto.ocupacion == 'Amigos' %}selected{% endif %}>Amigos</option>
+                            <option value="Servicios" {% if contacto.ocupacion == 'Servicios' %}selected{% endif %}>Servicios</option>
+                            <option value="Otro" {% if contacto.ocupacion == 'Otro' or not contacto.ocupacion %}selected{% endif %}>Otro</option>
+                        </select>
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="3">{{ contacto.descripcion }}</textarea>
+                </div>
+
+                <div class="edit-actions">
+                    <a href="{{ url_for('detalle_contacto', contacto_id=contacto.id) }}" class="btn-cancel">Cancelar</a>
+                    <button type="submit" class="btn-save-changes">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de éxito al guardar cambios -->
+{% with mensajes = get_flashed_messages(category_filter=["perfil_editado"]) %}
+    {% if mensajes %}
+        <div class="modal-overlay">
+            <div class="success-card">
+                <h2>LOS CAMBIOS HAN SIDO REALIZADOS CON ÉXITO</h2>
+                
+                <a href="{{ url_for('detalle_contacto', contacto_id=contacto['id']) }}" class="btn-modal-back">Volver</a>
+            </div>
+        </div>
+    {% endif %}
+{% endwith %}
+
+</body>
+</html>

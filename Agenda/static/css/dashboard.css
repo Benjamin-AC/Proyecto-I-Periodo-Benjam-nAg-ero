@@ -1,0 +1,342 @@
+/* Reset global de márgenes y padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    /* Fondo oscuro enriquecido con líneas angulares geométricas estilo diamante */
+    background-image: 
+        linear-gradient(30deg, #111 25%, transparent 25%), 
+        linear-gradient(150deg, #111 25%, transparent 25%), 
+        linear-gradient(270deg, #1a160d 0%, #000 100%);
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Menú lateral izquierdo de navegación */
+.sidebar {
+    width: 80px;
+    background-color: #000000;
+    border-right: 2px solid #bca136;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    gap: 30px;
+}
+
+.sidebar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-item.active, .sidebar-item:hover {
+    opacity: 1;
+}
+
+.sidebar-label {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: #bca136;
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #bca136;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: #bca136;
+}
+
+/* Contenido principal del dashboard */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 40px;
+    overflow-y: auto;
+}
+
+/* --- CABECERA (BRANDING Y LOGOUT) --- */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.branding {
+    text-align: center;
+    margin: 0 auto; /* Centra el título en el espacio disponible */
+}
+
+.diamond-logo {
+    font-size: 2rem;
+    color: #e5cc7d;
+    margin-bottom: 5px;
+}
+
+.branding h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    color: #e5cc7d;
+}
+
+.branding .brand-sub {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Botón Cerrar Sesión en la parte superior derecha */
+.btn-logout {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #bca136;
+    color: #000000;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: #e5cc7d;
+}
+
+/* --- BARRA DE ACCIONES (BOTONES) --- */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.btn-action {
+    background-color: #111111;
+    color: #ffffff;
+    border: 2px solid #bca136;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-action:hover {
+    background-color: #bca136;
+    color: #000000;
+}
+
+.right-actions {
+    display: flex;
+    gap: 15px;
+}
+
+/* --- CUADRÍCULA DE CONTACTOS --- */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding-bottom: 20px;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #0d0d0d 0%, #151515 100%);
+    border: 2px solid #bca136;
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* Estrellas de favoritos */
+.card-star {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.2rem;
+}
+
+.card-star .star-link {
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+/* Efecto visual sutil al pasar el mouse sobre la estrella */
+.card-star .star-link:hover {
+    transform: scale(1.2);
+}
+
+/* Color dorado para la estrella activa */
+.gold-star {
+    color: #e5cc7d;
+}
+
+/* Estilo para la estrella inactiva (blanca/borde grisáceo) */
+.white-star {
+    color: #ffffff;
+    opacity: 0.6;
+}
+
+/* Componente de Avatar en Tarjeta */
+.card-avatar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.avatar-border {
+    width: 80px;
+    height: 80px;
+    border: 3px solid #bca136;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    color: #ffffff;
+    background-color: #000000;
+}
+
+/* Nombre del contacto */
+.contact-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+/* Botón Más Información */
+.btn-more-info {
+    display: inline-block;
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #bca136;
+    padding: 6px 22px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-more-info:hover {
+    background-color: #bca136;
+    color: #000000;
+}
+
+.sidebar a.sidebar-item {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Estilos para las ventanas de reporte (Copiar al final de dashboard.css) */
+.modal-blur-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.diamond-modal-card {
+    background-color: #0d0d0d;
+    border: 2.5px solid #bca136;
+    border-radius: 12px;
+    padding: 45px 40px;
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+}
+
+.diamond-modal-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #e5cc7d;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 35px;
+}
+
+.modal-box-actions {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.btn-modal-cancel, .btn-modal-confirm, .btn-modal-back-gold {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 12px 0;
+    width: 160px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-modal-cancel {
+    background-color: transparent;
+    border: 2px solid #bca136;
+    color: #e5cc7d;
+}
+
+.btn-modal-confirm {
+    background-color: #920e0e;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-modal-back-gold {
+    background-color: #836b28;
+    color: #ffffff;
+    border: none;
+    width: 180px;
+}

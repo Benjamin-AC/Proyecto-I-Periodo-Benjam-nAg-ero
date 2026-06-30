@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Diamante</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Página de inicio de sesión -->
+    <div class="login-container">
+        <div class="login-form-side">
+            <div class="form-wrapper">
+                <h1>Login</h1>
+
+                <!-- Mensajes flash de login -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Formulario de inicio de sesión -->
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="input-group">
+                        <input type="text" name="username" placeholder="Nombre de usuario" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password" placeholder="Contraseña" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="login-btn">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="diamond-side">
+            <img src="{{ url_for('static', filename='img/diamante_dorado.png') }}" alt="Icono Diamante Dorado">
+        </div>
+    </div>
+
+</body>
+</html>

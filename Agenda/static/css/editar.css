@@ -1,0 +1,277 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo y layout general */
+body {
+    background-color: #000000;
+    background-image: 
+        linear-gradient(30deg, #111 25%, transparent 25%), 
+        linear-gradient(150deg, #111 25%, transparent 25%), 
+        linear-gradient(270deg, #1a160d 0%, #000 100%);
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.edit-wrapper {
+    display: flex;
+    width: 90%;
+    max-width: 1050px;
+    gap: 30px;
+    align-items: center;
+}
+
+/* Panel izquierdo: vista previa del contacto */
+.preview-sidebar {
+    flex: 0.8;
+    text-align: center;
+    padding: 20px;
+}
+
+.preview-avatar-box {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.preview-star {
+    font-size: 1.2rem;
+    color: #e5cc7d;
+    margin-bottom: 10px;
+}
+
+.preview-circle {
+    width: 100px;
+    height: 100px;
+    border: 3px solid #bca136;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    background-color: #000;
+}
+
+.preview-name {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.preview-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.preview-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #bca136;
+    font-size: 0.9rem;
+}
+
+.preview-item span {
+    color: #fff;
+    font-weight: 500;
+}
+
+/* Panel derecho: formulario de edición */
+.form-container-edit {
+    flex: 1.5;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 3px solid #bca136;
+    border-radius: 20px;
+    padding: 30px 40px;
+}
+
+.input-field {
+    margin-bottom: 15px;
+}
+
+.input-field label {
+    display: block;
+    color: #e5cc7d;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon input {
+    width: 100%;
+    background: transparent;
+    border: 2px solid #bca136;
+    border-radius: 12px;
+    padding: 10px 15px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+}
+
+.input-with-icon i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #e5cc7d;
+    font-size: 1rem;
+}
+
+textarea {
+    width: 100%;
+    background: transparent;
+    border: 2px solid #bca136;
+    border-radius: 12px;
+    padding: 10px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    resize: none;
+    outline: none;
+}
+
+/* Select de categoría (ocupación) usado en editar.html */
+.select-ocupacion-label {
+    color: #E5CC7D;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.select-ocupacion {
+    width: 100%;
+    background: #111111;
+    border: 2px solid #BCA136;
+    border-radius: 12px;
+    padding: 10px;
+    color: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Botones de acción en el formulario */
+.edit-actions {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.btn-cancel, .btn-save-changes {
+    flex: 1;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: 0.3s;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 2px solid #bca136;
+    color: #e5cc7d;
+}
+
+.btn-cancel:hover {
+    background: rgba(188, 161, 54, 0.1);
+}
+
+.btn-save-changes {
+    background: #bca136;
+    border: none;
+    color: #000;
+}
+
+.btn-save-changes:hover {
+    background: #e5cc7d;
+}
+
+/* Modal de éxito para la edición */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Contenido del modal de éxito */
+.success-card {
+    background-color: #0c0c0c;
+    border: 3px solid #bca136;
+    border-radius: 12px;
+    padding: 40px 50px;
+    width: 90%;
+    max-width: 520px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+/* Caja central del mensaje de éxito */
+.success-card {
+    background-color: #0c0c0c;
+    border: 3px solid #bca136;
+    border-radius: 12px;
+    padding: 40px 50px;
+    width: 90%;
+    max-width: 520px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+/* Texto del anuncio en mayúsculas */
+.success-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #e5cc7d;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+/* Botón 'Volver' estilizado en color ocre/dorado mate */
+.btn-modal-back {
+    display: inline-block;
+    background-color: #836b28;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 12px 45px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-modal-back:hover {
+    background-color: #bca136;
+    color: #000000;
+    transform: scale(1.02);
+}
